@@ -17,11 +17,12 @@
 
 - 技术栈（示例）：Spring Boot + MyBatis-Plus。
 - 数据库配置位置（示例）：`src/main/resources/application-dev.yml`（只读从库/测试库），慢 SQL 排查默认 `--profile dev`；生产配置禁止用于排查。
-- 给出 SQL 优化方案后，顺带定位对应的 `Mapper.xml` 或 `Service` 文件，并给出代码改写草案。
+- 数据库类型：这里写实际使用的 MySQL 或 PostgreSQL（或两者都有），排查时用 `--dialect mysql / postgres` 指定；配置里 URL 为 `jdbc:mysql://` 或 `jdbc:postgresql://` 时可自动识别。
+- 给出 SQL 优化方案后，顺带定位对应的 `Mapper.xml` / `Service`（MyBatis）或 Repository 文件，并给出代码改写草案。
 - 其他约定：...
 
 ## 3. 变更审批红线
 
-- 超过 **500 万行**的表改结构或加索引，必须走 DBA 评审，并使用 `gh-ost` 或 `pt-online-schema-change`。
-- 生产环境禁止执行 `EXPLAIN ANALYZE`。
+- 超过 **500 万行**的表改结构或加索引，必须走 DBA 评审：MySQL 使用 `gh-ost` 或 `pt-online-schema-change`，PostgreSQL 使用 `CREATE INDEX CONCURRENTLY`（不可在事务块内执行）。
+- 生产环境禁止执行 `EXPLAIN ANALYZE`（MySQL 与 PostgreSQL 均禁用）。
 - 其他团队红线：...
