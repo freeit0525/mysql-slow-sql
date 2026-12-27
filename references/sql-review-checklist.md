@@ -28,7 +28,7 @@ AI 写的 SQL 往往语法工整、注释齐全、本地一跑就过，上线到
 ## 5. 安全与运维红线：会不会注入、锁表或误删？
 
 - **拼接 SQL 注入**：MyBatis 中用 `${}` 拼接排序或条件参数必须收口为预编译 `#{}`，动态排序 / 表名走白名单校验。
-- **大表直上 DDL**：千万级大表直接 `ALTER TABLE ADD INDEX` 会触发 MDL 锁表；使用 `gh-ost` / `pt-online-schema-change` 并走 DBA 评审。
+- **大表直上 DDL**：MySQL 千万级大表直接 `ALTER TABLE ADD INDEX` 会触发 MDL 锁表，使用 `gh-ost` / `pt-online-schema-change`；PostgreSQL 大表加索引使用 `CREATE INDEX CONCURRENTLY`（不可在事务块内执行）并评估锁等待，二者都要走 DBA 评审。
 - **危险写操作**：任何 `UPDATE` / `DELETE` 执行前先改写成 `SELECT COUNT(*)` 确认影响行数。
 
 ## 日常配合 AI 写 SQL 的三条底线
